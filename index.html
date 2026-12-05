@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d1c" />
+  <title>NEON GRID — Tic Tac Toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand-mark"><span class="brand-icon">✦</span><span>ARCADE<span class="brand-muted">/01</span></span></div>
+      <div class="live-pill"><span class="live-dot"></span> LOCAL MULTIPLAYER</div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">THE CLASSIC. REIMAGINED.</p>
+      <h1>NEON <span>GRID</span></h1>
+      <p class="subtitle">Make your move. Own the grid.</p>
+    </section>
+
+    <section class="scoreboard" aria-label="Scoreboard">
+      <article class="player-card player-x active" id="playerXCard">
+        <div class="player-symbol x-symbol">X</div>
+        <div class="player-meta"><span class="player-label">PLAYER ONE</span><strong>CYAN</strong></div>
+        <div class="score" id="scoreX">0</div>
+      </article>
+      <div class="versus">VS</div>
+      <article class="player-card player-o" id="playerOCard">
+        <div class="player-symbol o-symbol">O</div>
+        <div class="player-meta"><span class="player-label">PLAYER TWO</span><strong>MAGENTA</strong></div>
+        <div class="score" id="scoreO">0</div>
+      </article>
+    </section>
+
+    <section class="game-panel">
+      <div class="game-info">
+        <div class="round-label">ROUND <span id="roundNumber">01</span></div>
+        <div class="status" id="status" aria-live="polite"><span class="status-pulse"></span> PLAYER ONE'S TURN</div>
+        <div class="turn-indicator"><span id="turnGlyph">X</span> TO PLAY</div>
+      </div>
+
+      <div class="board" id="board" role="grid" aria-label="Tic Tac Toe board">
+        <button class="cell" data-index="0" role="gridcell" aria-label="Top left"></button>
+        <button class="cell" data-index="1" role="gridcell" aria-label="Top center"></button>
+        <button class="cell" data-index="2" role="gridcell" aria-label="Top right"></button>
+        <button class="cell" data-index="3" role="gridcell" aria-label="Middle left"></button>
+        <button class="cell" data-index="4" role="gridcell" aria-label="Center"></button>
+        <button class="cell" data-index="5" role="gridcell" aria-label="Middle right"></button>
+        <button class="cell" data-index="6" role="gridcell" aria-label="Bottom left"></button>
+        <button class="cell" data-index="7" role="gridcell" aria-label="Bottom center"></button>
+        <button class="cell" data-index="8" role="gridcell" aria-label="Bottom right"></button>
+      </div>
+
+      <div class="controls">
+        <button class="reset-btn" id="restartBtn"><span>↻</span> RESTART ROUND</button>
+        <button class="new-game-btn" id="newGameBtn">NEW GAME <span>↗</span></button>
+      </div>
+      <p class="hint">FIRST TO THREE WINS <span>•</span> TAKE YOUR SHOT</p>
+    </section>
+
+    <footer>DESIGNED FOR THE NEXT MOVE <span>—</span> <span class="footer-glow">STAY SHARP.</span></footer>
+  </main>
+
+  <div class="result-overlay" id="resultOverlay" aria-hidden="true">
+    <div class="result-card">
+      <div class="result-kicker">GRID COMPLETE</div>
+      <div class="result-icon" id="resultIcon">✦</div>
+      <h2 id="resultTitle">VICTORY</h2>
+      <p id="resultMessage">Player One takes the round.</p>
+      <button id="nextRoundBtn">PLAY NEXT ROUND <span>→</span></button>
+    </div>
+  </div>
+  <script src="script.js" defer></script>
+</body>
+</html>
